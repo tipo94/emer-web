@@ -1,0 +1,17 @@
+{
+  "root": "dist",
+  "entry": "index.html",
+  "game": {
+    "controls": [
+      "WASD, ZQSD or arrows to move. Hold Shift to run. Drag to look.",
+      "Space to jump or climb, twice to double jump. Hold to glide after Tenrai.",
+      "J and K for punches, U and I for kicks. G to guard, L to evade.",
+      "E to interact, H to heal, V to select an element, Esc to pause.",
+      "Standard gamepad or on-screen touch controls. Landscape recommended."
+    ],
+    "devices": ["desktop", "touch"],
+    "save": "local",
+    "viewport": "1280x720",
+    "status": "complete"
+  }
+}

@@ -1,0 +1,2 @@
+#pragma once
+// Acting.h includes this header but never instantiates its types.

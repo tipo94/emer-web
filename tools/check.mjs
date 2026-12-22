@@ -1,0 +1,34 @@
+import {readFileSync as read,readdirSync as list,statSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {gunzipSync} from 'node:zlib';
+import {Script} from 'node:vm';
+import assert from 'node:assert/strict';
+import {locations,score} from '../src/story.js';
+import './replay.mjs';
+process.chdir(fileURLToPath(new URL('../dist/',import.meta.url)));
+const files=list('.',{recursive:true}).filter(x=>!x.split('/').some(part=>part.startsWith('.'))&&statSync(x).isFile());
+const text=path=>read(path,'utf8');
+let total=0;
+for(const file of files){
+ assert.match(file,/^[\w.\/-]+\.(js|css|html|txt|svg|jpg|mp3)$/);
+ const size=statSync(file).size;
+ assert(size>0&&size<25*1024*1024,file);
+ total+=size;
+ if(!file.endsWith('.js'))continue;
+ const src=text(file);
+ new Script(src,{filename:file});
+ if(file==='ember.js')continue;
+ const key=file.replace('trails/','stage/').slice(0,-3);
+ const prefix='window.emberChunk("'+key+'","';
+ assert(src.startsWith(prefix),file);
+ const buf=Buffer.from(src.slice(prefix.length,-4),'base64');
+ if(key==='stage/relief')assert.equal(buf.length,1048576);
+ else assert(gunzipSync(buf).length>0);
+}
+assert(total<100*1024*1024);
+for(const id of locations)assert(files.includes('stage/'+id+'.js')||files.includes('trails/'+id+'.js'),id);
+for(const song of score)assert(files.includes('audio/'+song+'.mp3'));
+for(const match of text('index.html').matchAll(/(?:src|href)="([^"]+)"/g))assert(files.includes(match[1]),match[1]);
+assert(text('game.css').includes('url(dawn.jpg)')&&files.includes('dawn.jpg'));
+assert(!/WebAssembly[.]|eval\(|new Function\(/.test(text('ember.js')));
+console.log('Verified',files.length,'static game files,',total,'bytes.');

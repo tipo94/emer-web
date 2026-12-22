@@ -1,0 +1,11 @@
+#pragma once
+namespace std {
+template<typename T>class initializer_list {
+  const T* first;
+  __SIZE_TYPE__ count;
+public:
+  constexpr const T* begin()const{return first;}
+  constexpr const T* end()const{return first+count;}
+  constexpr __SIZE_TYPE__ size()const{return count;}
+};
+}

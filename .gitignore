@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+.vscode/
+node_modules/
+upload/
+tools/cast/assets/
+tools/stage/assets/
+tools/stage/bake
+tools/sim/*.o
+tools/sim/*.wasm
+__pycache__/

@@ -1,0 +1,9 @@
+Ember · Voice of the Beasts
+
+Attach Ember.zip, Stages.zip and Trails.zip to the same Untasked agent message.
+
+Unpack Ember.zip into apps/ember, Stages.zip into apps/ember/dist/stage, and Trails.zip into apps/ember/dist/trails. Use workspace_unzip with strip_root set to never. Each target should be empty when its archive is unpacked. If apps/ember already exists, use a fresh folder and adjust all three paths.
+
+Use the finished static files. No install or build is needed. Confirm that dist has 81 files. Check that the prologue, Ashwood Pass and training hall load. Use source_manifest.json, setting its root to apps/ember/dist. Prepare a site in the Games category with index.html as the entry point.
+
+Only dist belongs on the public site. Keep the metadata and instructions outside it.

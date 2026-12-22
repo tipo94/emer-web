@@ -1,0 +1,8 @@
+{
+  "verify": ["npm test"],
+  "game": {
+    "engine": "three",
+    "mechanic_files": ["src/main.js", "tools/sim/bridge.cpp", "src/view.js"],
+    "playtest_duration_ms": 30000
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#111020">
+<meta name="description" content="Ember · Voice of the Beasts. A third-person action RPG set in the valley of Kiri.">
+<title>Ember · Voice of the Beasts</title>
+<link rel="icon" href="crest.svg" type="image/svg+xml">
+<link rel="stylesheet" href="game.css">
+<link rel="preload" href="dawn.jpg" as="image">
+</head>
+<body>
+<div id="world"></div>
+<main id="title">
+ <div id="cover"></div><div id="sparks"></div>
+ <div id="home">
+  <div class="brand"><div class="mon"><img src="crest.svg" alt=""></div>
+  <h1>EMBER</h1><div id="subtitle">Voice of the Beasts</div></div>
+  <nav id="menu" aria-label="Main"></nav>
+ </div>
+ <div id="tools">
+  <button id="lang">EN</button>
+  <button id="audio" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+  <button id="fullscreen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg></button>
+ </div>
+ <div id="footer"></div>
+</main>
+<section id="play" hidden>
+ <div class="vignette"></div><div id="damage"></div>
+ <div id="hero" class="health"><img src="crest.svg" alt=""><div><div class="name"><b id="who"></b><span id="life"></span></div><div class="rail"><i></i><b></b></div></div>
+ <div class="gear"><button id="pouch"></button><button id="power"></button></div></div>
+ <div id="foe" class="health" hidden><div class="name"><b></b><span></span></div><div class="rail"><i></i><b></b></div></div>
+ <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
+ <div id="goal"><b>◆</b><span></span></div><div id="target"></div>
+ <div id="hit"></div><div id="combo"></div>
+ <div id="callout" hidden></div>
+ <div id="mission"><small></small><div></div><em></em></div>
+ <div id="tips"></div><div id="toast"></div>
+ <div id="touch">
+  <div id="stick"><i></i></div>
+  <div id="pad">
+   <button data-key="1"></button><button data-key="3"></button>
+   <button data-key="guard"></button><button data-key="2"></button>
+   <button data-key="0"></button><button data-key="dodge"></button>
+   <button data-key="jump"></button>
+  </div>
+ </div>
+</section>
+<div id="veil" hidden><section id="panel" role="dialog" aria-modal="true"></section></div>
+<div id="loader" hidden><img src="crest.svg" alt=""><small></small><h2></h2><i></i><p></p></div>
+<noscript>Ember requires JavaScript and WebGL 2.</noscript>
+<script src="ember.js" defer></script>
+</body></html>

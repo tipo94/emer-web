@@ -1,0 +1,24 @@
+#pragma once
+extern "C" float sinf(float),cosf(float),atan2f(float,float),powf(float,float),fmodf(float,float);
+namespace std {
+constexpr float abs(float f){return __builtin_fabsf(f);}
+constexpr int abs(int f){return f<0?-f:f;}
+inline float sqrt(float f){return __builtin_sqrtf(f);}
+inline float floor(float f){return __builtin_floorf(f);}
+inline float ceil(float f){return __builtin_ceilf(f);}
+inline float copysign(float a,float b){return __builtin_copysignf(a,b);}
+inline float fmod(float a,float b){return fmodf(a,b);}
+inline float sin(float f){return sinf(f);}
+inline float cos(float f){return cosf(f);}
+inline float atan2(float a,float b){return atan2f(a,b);}
+inline float pow(float a,float b){return powf(a,b);}
+inline bool isfinite(float f){return __builtin_isfinite(f);}
+}
+extern "C" float expf(float);namespace std {inline float exp(float x){return expf(x);} }
+extern "C" float acosf(float), tanf(float);
+namespace std {
+inline float acos(float x){return acosf(x);}
+inline float tan(float x){return tanf(x);}
+}
+namespace std {inline float remainder(float x,float y){return x-y*__builtin_nearbyintf(x/y);}}
+namespace std {inline float round(float x){return x<0?-floor(.5f-x):floor(.5f+x);}}
